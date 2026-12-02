@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1d1410">
+<title>Birthday House</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- PAGE 1 -->
+<div id="ask" class="page">
+  <div class="big">🎂</div>
+  <h1 id="askQ"></h1><p id="askSub"></p>
+  <div class="btns"><button id="askYes"></button><button id="askNo"></button></div>
+</div>
+
+<!-- JOIN PAGE (invited friends) -->
+<div id="join" class="page" hidden>
+  <div class="big">🎉</div><h1 id="joinTitle"></h1><p>Type your name to join the party</p>
+  <input id="joinName" type="text" maxlength="14" placeholder="Your name" autocomplete="off">
+  <div class="btns"><button id="joinBtn">Join the party 🎈</button></div><p id="joinMsg"></p>
+</div>
+
+<!-- HUD (page 2) -->
+<div id="hud" hidden>
+  <div id="joy"><div id="knob"></div></div>
+  <div id="side">
+    <button id="btnMusic" aria-label="Music system">🎶</button>
+    <button id="btnDance" aria-label="Dance shows">🕺</button>
+    <button id="btnCake" aria-label="Cut the cake">🎂</button>
+    <button id="btnSit" aria-label="Sit on sofa">🛋</button>
+    <button id="btnInvite" aria-label="Invite friends">👥</button>
+    <button id="btnMic" hidden aria-label="Mic">🎤</button>
+    <button id="btnHi" hidden aria-label="Say hi">👋</button>
+    <button id="btnStop" hidden aria-label="Stop dance">⏹</button>
+    <button id="btnFx" aria-label="Graphics quality">✨</button>
+  </div>
+  <button id="money" hidden aria-label="Throw money">💸</button>
+  <button id="act" hidden></button>
+</div>
+
+<div id="modal" hidden><div class="card"><h2 id="mTitle"></h2><p id="mText"></p><div id="mBtns"></div></div></div>
+
+<div id="music" hidden>
+  <div class="card">
+    <h2>🎶 Music system</h2>
+    <p id="nowPlaying">—</p>
+    <div class="ctrl"><button id="mPrev">⏮</button><button id="mPlay">⏯</button><button id="mNext">⏭</button></div>
+    <input id="vol" type="range" min="0" max="1" step="0.05" value="0.9" aria-label="Volume">
+    <ul id="songList"></ul>
+    <p class="hint">Add 10–15 songs to the <b>songs/</b> folder</p>
+    <button id="mClose">Close</button>
+  </div>
+</div>
+
+<div id="invite" hidden>
+  <div class="card">
+    <h2>👥 Invite friends</h2>
+    <p id="invStatus">Setting up your party room…</p>
+    <div id="invUrlRow" hidden><input id="invUrl" type="url" placeholder="Your game's public address (https://…)"></div>
+    <div class="row"><input id="invPhone" type="tel" inputmode="tel" placeholder="WhatsApp number, e.g. 919876543210"><button id="invAdd">Add</button></div>
+    <ul id="invList"></ul>
+    <button id="invShare">📲 Choose contacts in WhatsApp</button>
+    <button id="invCopy">🔗 Copy link</button>
+    <button id="invClose">Done</button>
+  </div>
+</div>
+<div id="partyChip" hidden>👥 <span id="partyCount">1</span> in the party</div>
+<div id="lightbox" hidden><img id="lbImg" alt=""><p id="lbCap"></p></div>
+<div id="toast"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
